@@ -1,0 +1,7 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8'),write=(f,s)=>fs.writeFileSync(f,s)
+let m=read('monthly.js')
+m=m.slice(0,m.indexOf('let selected'))+m.slice(m.indexOf('const prompts='),m.indexOf('function review('))+m.slice(m.indexOf('const ctas='),m.indexOf('function calendar('))
+write('monthly.js',m.replace('const title=r[2]',"if(r[15])return r[15];const key=r[1]+'|'+r[2].slice(0,10);if(tags[key])return tags[key];const title=r[2]")
+.replace('getRows(src,shift(today,-29),today)','inRange(src,shift(dayEnd,-29),dayEnd)').replace('snap(src).slice','cutoff(src).slice').replace("shift(today,-29)+' 至 '+today","shift(dayEnd,-29)+' 至 '+dayEnd").replace('按发布日期筛选公开作品，播放和涨粉统计至各账号快照日。','按最近 30 个完整自然日筛选，可切换近三个月。'))
+write('build.cjs',read('build.cjs').replace("()=>read('monthly.js')","()=>read('monthly.js')+'\\nconst extra='+JSON.stringify({dataQ:JSON.parse(read('qiang.json')),tags:JSON.parse(read('review-tags.json')),notes:read('editorial.txt')}).replaceAll('<','\\\\u003c')+'\\n'+read('paper.js')").replace("()=>read('monthly.css')","()=>read('monthly.css')+read('paper.css')"))
+write('template.htm',read('template.htm').replace('...r,s[4]','...r.slice(0,15),s[4]').replace('IP 月报以本机当天为截止日，含当天共 30 天。','IP 复盘以昨天为截止日，默认最近 30 个完整自然日，可切换三个月。强哥复盘截至 12 月 21 日，使用所提供报告的作品和全号数据。矩阵保留原始快照。').replace('选择 IP，查看近 30 天复盘','选择 IP，查看内容复盘').replace('选择后自动生成数据结论、逐条复盘和下月选题。','选择后查看阶段变化、选题对比、重点作品、四周计划和逐条明细。'))

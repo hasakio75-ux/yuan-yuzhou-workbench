@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三一云谷 · 成片试审</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f5;color:#163544;font:16px/1.65 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1100px;margin:30px auto;display:grid;grid-template-columns:32% 1fr;gap:22px;padding:0 16px}aside{position:sticky;top:20px;align-self:start;text-align:center}video{width:100%;max-height:78vh;background:#111;border-radius:14px}article,details{padding:20px 24px;border-radius:16px;background:white;margin-bottom:14px}header{background:#153946;color:white;border-radius:16px;padding:22px 24px;margin-bottom:14px}h1,h2,p{margin:4px 0 10px}h1{font-size:26px}h2{font-size:19px}small{color:#58717e}header small{color:#a9dad9}strong{color:#ffaba2}button{background:white;border:none;border-top:1px solid #e2ebed;display:grid;grid-template-columns:66px 1fr;cursor:pointer;font:inherit;text-align:left;color:inherit;padding:12px 0;width:100%}button:hover,button:focus{background:#edf9f7}b{color:#00786f}summary{cursor:pointer;font-weight:bold}em{font-style:normal;color:#b84922} @media(max-width:740px){main{display:block;margin:10px auto}aside{top:0;background:#eff3f5}video{height:31vh}aside small{display:none}article,header,details{padding:14px}}
+</style><main><aside><video controls playsinline preload="metadata" src="preview.mp4#t=74"></video><small>点击时间段回看 · 送审文件原画<br>技术检测使用原片</small></aside><section><header><small>成片审核　 /　 B03 设计风格与落地还原 · 双人出镜讲解</small><h1>三一云谷 · 198㎡ 法式复古</h1><strong>废片　｜　禁止发布</strong><p>送审版触发两项硬性淘汰条件，停止综合评分。</p></header><article><h2>画面审核 · 两项未通过</h2><em>分辨率　540 × 960</em><p>低于 1K，送审文件直接淘汰。</p><em>01:14 附近　厨房空间线条明显倾斜</em><p>对照窗框左边与右侧黑色门框，两条竖线向相反方向倾斜，窗口上沿也明显歪斜。此镜头淘汰。</p><img src="kitchen.png" style="width:100%;max-width:320px" alt="负责人标出的厨房镜头"></article>
+<article><h2>其他技术问题</h2><em>00:14.233　单帧画面破损</em><p>左下角闪出黑块和缩小的卫生间画面。对照导出母版检查同一帧。母版正常就换文件，母版也有则替换该帧或重导。</p><img src="black.jpg" style="width:100%" alt="连续六帧，第四帧异常"><small>00:14.13 至 00:14.30 连续六帧，第四帧异常。点击下图可放大。</small><details><summary>查看异常原帧</summary><a href="frame1.jpg"><img width="60%" src="frame1.jpg"></a></details><p><em>声音　真峰值 +0.9 dBTP</em><br>综合响度 −9.1 LUFS，旁白能听清，提示音突出，有削波风险。先将总线降低约 4 dB，再复测导出文件，建议真峰值不高于 −1 dBTP。</p><details><summary>查看其余技术检测</summary>送审版 540 × 960，30 fps，01:33.93。2,818 帧时间戳连续，无 ≥0.16 秒冻结。00:07.47 和 00:14.33 各一帧近黑，前后渐变符合转场。未检出 ≥0.18 秒低于 −50 dB 的静音。时间戳不能排除拍摄端掉帧。</details></article>
+<article><h2>关键片段　<small>点击播放</small></h2><div id="list"></div></article>
+<article><h2>品牌观感　有辨识度，但展示不充分</h2><div style="display:flex;gap:3%"><img width="48%" src="frame2.jpg"><img width="48%" src="frame3.jpg"></div><small>左图能看清柱头、拱形柜门和绿沙发的搭配。右图能说明墙在哪，却撑不起十多秒的展示。</small></article>
+
+</section></main>
+<script>
+const rows=[
+[0,'删掉内部介绍','“这是我们的重点楼盘”对购房业主价值低。将小区和面积做角标，换成客厅最具风格的一镜。'],
+[7.47,'保留快切节奏，换掉泛用镜头','约 7 秒的音乐段切换很快，但卫浴、厨房打散了法式风格。留下黑拱门、木地板、绿色沙发。'],
+[14.2,'闪帧位置','暂停后展开上方异常原帧核对。白衣主持换成深色上衣讲解人，缺少身份交代。'],
+[23.07,'电视墙讲解可删','“简洁、大气、好看”没有说明具体选择依据。人物在大面积墙顶和空地之间偏小。'],
+[31.07,'主线从这里开始','“很多客户都喜欢把阳台空间给打掉”引出不同做法。提前接 00:39.50 的罗马柱近景，让观众看到答案。'],
+[42.27,'同一机位段约 11.6 秒','人物有走动和手势，画面一直围绕黑色柜板。直接从“为什么它没有拉手”切到“它是承重墙”，用轮廓标注，接整排柜体，压到 5–6 秒。'],
+[74,'淘汰 · 厨房画面倾斜','窗框与右侧门框明显不垂直，空间变形。'],
+[79.97,'前后说法需要统一','前文说灶台照顾女主人，结尾说所有全屋定制都贴合男业主身高。删绝对化表述，移除与主线无关的医生职业介绍。']
+];for(const [t,a,b] of rows){let el=document.createElement('button');el.innerHTML='<b>'+new Date(t*1000).toISOString().slice(14,19)+'</b><span>'+a+'<br><small>'+b+'</small></span>';el.onclick=()=>{let v=document.querySelector('video');v.currentTime=t;v.play()};document.querySelector('#list').append(el)}
+</script></html>
+
