@@ -1,0 +1,35 @@
+# 敏感：登录资料、入口链接、密钥
+五位组员试跑登录资料/
+脚本工作台-线上入口.txt
+*登录*
+*密码*
+*password*
+*token*
+*secret*
+*credential*
+.env
+.env.*
+*.lnk
+*.url
+online.host
+*入口.txt
+*专用链接*
+
+# 大媒体原片（走网盘/CDN，不进 Git）
+*.mp4
+*.mov
+*.wav
+*.raw
+*.mp3
+
+# 缓存 / 测试 / 重复快照
+node_modules/
+ds-api-*/
+test-local-*/
+before-auto/
+scan-test/
+*.tmp
+*.log
+*.err
+.DS_Store
+Thumbs.db
