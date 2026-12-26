@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点石 · 数据分析工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#18362f;font:14px/1.6 "Microsoft YaHei",sans-serif;--g:#13765c;--line:#e1e9e4}header{background:#103d34;color:white}header div,main{width:min(1440px,94%);margin:auto}header div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div{height:66px}header strong{font-size:18px;letter-spacing:1px}header i{width:32px;height:32px;display:grid;place-items:center;background:#ecd6a4;border-radius:10px;color:#103d34;font:bold 20px Georgia}header span{color:#acd2c6;margin-left:auto;font-size:13px}
+button,select,input{border:1px solid #d9e3dc;background:white;color:inherit;border-radius:8px;padding:9px 12px;font:inherit;line-height:1.4;cursor:pointer}button:hover,select:hover{border-color:#69a38f}.active,.primary{background:var(--g);color:white;border-color:var(--g)}header button{color:white;background:#ffffff10;border-color:#ffffff30}
+main{padding:24px 0 60px}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,.note{color:#647c73;font-size:12px}.push{margin-left:auto}nav{margin:19px 0 16px;gap:7px}article,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 9px #143e3105}article{padding:20px 22px;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.card{padding:17px 19px;color:#526c64}.card:first-child{background:linear-gradient(120deg,#114c40,#197359);color:white}.card:first-child small{color:#c6e6da}.card b{display:block;font:600 clamp(23px,2.1vw,34px)/1.55 Arial;color:#153a30}.card:first-child b{color:#fff}.split{display:grid;grid-template-columns:2fr 1fr;gap:16px}.split article{min-width:0}.graph{display:flex;align-items:end;height:175px;gap:4px;margin:23px 0 29px;background:repeating-linear-gradient(to top,#eaf0ec 0 1px,transparent 1px 25%)}.bar{flex:1;position:relative;border-radius:4px 4px 0 0;background:#56a98e;min-width:0}.bar:hover,.peak{background:#10664d}.bar label,.bar strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:12px Arial;color:#59746a;bottom:-21px}.bar strong{bottom:calc(100% + 4px);font-weight:bold;color:#14654e}.insight{padding:11px 0;border-bottom:1px solid var(--line)}.insight:last-child{border:0}.insight b{color:#10664d;float:right}.insight span{display:block;font-weight:bold}.scroll{overflow:auto;margin:14px -8px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px 11px;border-bottom:1px solid #edf1ee}th{background:#f3f7f4;color:#536e63;font-size:13px;cursor:pointer}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1}th:first-child{background:#f3f7f4}tr:hover td{background:#f6faf7}td:first-child{color:var(--g);cursor:pointer;font-weight:bold}.track{height:4px;background:#e9efeb;border-radius:3px;margin-top:5px}.track div{height:100%;background:#349979;border-radius:3px}.gold div{background:#cc994a}.title{display:block;max-width:min(390px,48vw);overflow:hidden;text-overflow:ellipsis}dialog{width:min(980px,94vw);max-height:88vh;color:inherit;padding:27px}dialog::backdrop{background:#102e2980}dialog p{margin:12px 0;overflow-wrap:anywhere}dialog .cards{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}dialog .card b{font-size:21px}#tip{pointer-events:none;position:fixed;background:#103d34;color:white;border-radius:8px;padding:9px 13px;z-index:3}.empty{text-align:center;padding:60px}footer{margin-top:18px;text-align:center}
+@media(max-width:1050px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}.push{margin-left:0}header span{display:none}header button{margin-left:auto}}@media(max-width:650px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card:first-child{grid-column:1/-1}article{padding:14px}header strong{font-size:15px}button,input,select{font-size:12px;padding:8px}h1{font-size:21px}.graph{gap:2px}.insight{font-size:13px}td,th{font-size:12px;padding:10px 7px}.title{max-width:36vw}}
+/*MONTHCSS*/
+</style>
+<header><div><i>▥</i><strong>点石　数据分析工作台</strong><span>抖音矩阵　/　本地上传</span><button onclick="quality()">数据与口径</button></div></header>
+<main>
+<div id="home"><div class="row"><span class="tag">点石　 /　 双报告工作台</span></div>
+<h1>上传作品数据，生成两份报告</h1><p>内容复盘看播放、涨粉和选题。视频分析看留存、拍法和剪辑。</p>
+<div id="inputBox"><div><h2>01　选择 IP 和数据文件</h2>
+<select id="which" aria-label="选择上传账号" onchange="changeIP()"></select>
+<button onclick="csv('作品导入模板',[['作品名称','发布时间','体裁','审核状态',...fields,'视频时长(秒)']])">下载 CSV 模板</button>
+<label id="drop"><strong>拖入文件，或点击选择</strong><small>Excel（.xlsx 首张表） · CSV · JSON　/　单账号 12 MB 以内</small><br><input type="file" accept=".xlsx,.csv,.json" id="upload" onchange="chooseFile(this.files[0])"></label>
+<small>必填作品名称、发布时间、播放量。建议包含粉丝增量、完播率、2 秒跳出率。比例请用 0.25 或 25%。未填审核状态视为公开。</small></div>
+<div><h2>02　核对数据并分析</h2><div class="row"><select id="windowSize" onchange="preview()"><option value="30">近 30 天</option><option value="3">近三个月</option></select><input type="date" id="asOf" aria-label="统计截止日" onchange="preview()"></div><small>截止日默认取最新作品发布日期，可按导出日期调整。</small>
+<div id="preview" role="status"></div><button id="go" class="primary" disabled onclick="begin()">开始分析 · 生成两份报告</button>
+<small>文件只在本机当前页面处理，刷新即清空。未连接外部 API。</small></div></div>
+</div><div id="monthly" hidden></div></main><dialog id="modal"><button style="float:right" onclick="$('modal').close()">关闭</button><div id="content"></div></dialog><div id="tip" hidden></div>
+<script>/*ZIP*/</script><script>
+const {sources,fields}=/*DATA*/
+const $=id=>document.getElementById(id),esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('zh-CN',{maximumFractionDigits:d}),pct=v=>v==null?'—':fmt(v*100,2)+'%',div=(a,b)=>a==null||!b?null:a/b
+const sum=(a,i)=>a.some(r=>r[i]==null)?null:a.reduce((s,r)=>s+r[i],0)
+function stats(a){
+ const n=a.length,v=sum(a,4),f=sum(a,5),h=sum(a,6),ints=[7,8,9,10].map(i=>sum(a,i)),inter=ints.includes(null)?null:ints.reduce((s,i)=>s+i,0),avg=i=>div(sum(a,i),n),vs=a.map(r=>r[4]).sort((a,b)=>a-b)
+ return [n,v,f,avg(4),v? (f==null?null:10000*f/v):null,h,div(h,v),div(inter,v),avg(11),avg(12),avg(13),avg(14),...ints,avg(5),v==null?null:(vs[Math.floor(n/2)]+vs[Math.floor((n-1)/2)])/2]
+}
+const labels=['作品数','播放量','涨粉','条均播放','万播涨粉','主页访问','访问率','互动率','完播率','5秒完播','2秒跳出','均时长(秒)','点赞','评论','收藏','分享','条均涨粉','播放中位数']
+const show=(v,i)=>[6,7,8,9,10].includes(i)?pct(v):fmt(v,[4,11,16].includes(i)?2:0)
+const day=86400000,iso=t=>new Date(t).toISOString().slice(0,10)
+let filtered=[],works=[]
+const card=(label,value,sub)=>'<div class="card">'+label+'<b>'+value+'</b><small>'+sub+'</small></div>'
+function modal(html){$('content').innerHTML=html;$('modal').showModal()}
+function detail(i){let {r,s}=works[i];showDetail(r,s)}
+function showDetail(r,s){modal('<h2>'+esc(r[0])+'</h2><small>'+esc(r[1])+' · '+esc(r[3])+'</small><p>'+esc(r[2])+'</p><div class="cards">'+[1,2,4,5,6,7,8,9,10,11,12,13,14,15].map(j=>card(labels[j],show(s[j],j),'')).join('')+'</div>')}
+function quality(){modal('<h2>数据与口径</h2><p>仅分析本次上传的文件，不保存账号历史。切换账号或刷新后需重新上传。未填审核状态视为公开。按作品 ID 或发布时间和标题去重。</p><p>作品涨粉未扣取关。互动率为赞评藏转之和除以播放量。留存只统计有播放且跳出率和完播率齐全的作品。未提供的指标显示 —。</p>')}
+function csv(name,data){
+ const str=data.map(row=>row.map(x=>{let s=String(x??'');if(typeof x==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',str],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function downloadRows(){if(!works.length)return alert('没有符合条件的作品');csv('公开作品明细',[['账号','发布时间','作品名称','体裁',...fields,'万播涨粉','访问率','互动率'],...works.map(({r,s})=>[...r.slice(0,15),s[4],s[6],s[7]])])}
+
+/*MONTHJS*/
+</script></html>
+
+
