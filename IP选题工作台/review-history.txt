@@ -1,0 +1,6 @@
+function historyList(){
+const list=recent();$('total').textContent=list.length;$('done').textContent=list.filter(x=>['发布','废片','补拍','修改或重剪'].includes(x.state)).length
+$('history').replaceChildren()
+for(const x of list){const b=add($('history'),'button','','row');add(b,'b',x.name);add(b,'span',x.state||'查看报告');add(b,'div',new Date(x.t).toLocaleString()+'　'+(x.scene||'自动识别'),'hint');b.onclick=()=>openJob(x.id)}
+if(!list.length)add($('history'),'p','暂无成片，点击「新建审核」提交第一条视频。','tip')
+}

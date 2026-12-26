@@ -1,0 +1,13 @@
+async function init(){
+ cfg=await request('config')
+ $('badge').textContent=(cfg.ready?'已配置密钥':'未配置密钥 · 仅技术检测可用')+' · GPT-6.3 Astra · 中'
+ $('badge').classList.toggle('off',!cfg.ready)
+ if(cfg.adminKey){
+ $('settings').hidden=false;$('config').hidden=false;$('model').value=cfg.model;$('limit').value=cfg.limit
+ $('settings').onclick=()=>{$('config').open=true;$('config').scrollIntoView();$('key').focus()}
+ $('lan').hidden=false;$('team').textContent=cfg.team
+ $('share').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.team);$('share').textContent='已复制'}catch{prompt('复制团队链接',cfg.team)}}}
+ historyList();if(/^#[a-f0-9]{32}$/.test(location.hash))openJob(location.hash.slice(1))
+}
+$('add').onclick=()=>$('upload').showModal()
+$('cancel').onclick=()=>$('upload').close()

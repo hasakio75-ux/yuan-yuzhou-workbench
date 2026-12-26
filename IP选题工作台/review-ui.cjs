@@ -1,0 +1,16 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
+let src=read('before-auto/review.html'),studio=read('studio.html')
+let style=studio.slice(studio.indexOf('<style>'),studio.indexOf('</style>'))
+let config=src.slice(src.indexOf('<details id="config"'),src.indexOf('</details>')+10).replace('每片最多两次请求','每次审核最多三次请求（语音转写、类型识别、分类审核）').replace('支持图像和 JSON 的审核模型<input id="model">','固定模型 · 推理强度中<input id="model" readonly>')
+let js=src.slice(src.indexOf('<script>')).replace(/function options[\s\S]*?for\(const k of/,read('review-init.txt')+'\nfor(const k of')
+.replace(/function historyList[\s\S]*?function player/,read('review-history.txt')+'\nfunction player')
+.replace("location.hash='';out.replaceChildren()","location.hash='';$('report').hidden=true;out.replaceChildren()").replace('player(URL.createObjectURL(f))','video.pause()')
+.replace(/'api\/upload\?scene=.*?===mix\)/,"'api/upload'").replace("name:f.name","name:f.name,state:'排队中'").replace("openJob(d.id)","$('upload').close();openJob(d.id)").replace("function openJob(id){","function openJob(id){$('report').hidden=false;$('report').scrollIntoView({behavior:'smooth'});")
+.replace("const r=j.result,a=j.tech;","const r=j.result,a=j.tech;localStorage.setItem('review-jobs',JSON.stringify(recent().map(x=>x.id===id?{...x,state:r?.verdict||j.state,scene:j.scene}:x)));historyList();")
+.replace("if(j.error)add","if(j.why){add(out,'b',j.uncertain?'类型待复核':'自动识别 · '+j.scene);add(out,'p',j.why);if(j.examples?.length)add(out,'div','SOP 样片索引　'+j.examples.join(' / '),'hint')}if(j.error)add")
+.replace("'检测中','待 AI 审核'","'检测中','识别类型中','待 AI 审核'")
+.replace("init().catch(e=>$('err')","init().catch(e=>$('badge')")
+let css='nav a{color:#b6e1d8;text-decoration:none}#report,details{margin-top:20px}summary{cursor:pointer}.report{display:grid;grid-template-columns:36% 1fr;gap:20px}video{width:100%;max-height:65vh;background:#183846;border-radius:12px;position:sticky;top:10px}.red,#err{color:#bc482d}.tip{padding:14px;background:#eff6f5;border-radius:10px;color:#355657}button.row{display:block;border-top:1px solid #e3ebf2;text-align:left;width:100%;border-radius:0;padding:14px 3px;background:white;font-weight:400;overflow-wrap:anywhere}button.row b{color:#147960;margin-right:15px}button.row:hover{background:#f3f9fa}#pick{padding:22px 12px;border:2px dashed #a0bab7;margin:12px 0}#submit,progress{width:100%}#out h2{font-size:18px;margin:14px 0}#config{margin-bottom:16px}.hint{overflow-wrap:anywhere}#history span{float:right} @media(max-width:720px){.report{display:block}video{max-height:40vh}.brand{font-size:16px;gap:5px}nav{gap:4px;font-size:13px}#history span{float:none;display:block}.cards .box:last-child{grid-column:span 2}}'
+const html=src.slice(0,src.indexOf('<style>'))+style+css+read('review-template.txt')+config.replace('<details','<details class="box"')+src.slice(src.indexOf('<details><summary>审核标准'),src.indexOf('</section></main>')).replace('<details>','<details class="box">')+'</main>'+js
+new Function(js.split('<script>')[1].split('</script>')[0])
+fs.writeFileSync('review.html',html)

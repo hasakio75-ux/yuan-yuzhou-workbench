@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点石 · 本机脚本试跑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#192c40;font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}header{background:#12232c;color:white}nav,main{max-width:1110px;margin:auto;padding:0 28px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:84px;font-weight:bold}.brand{display:flex;gap:12px;align-items:center;font-size:23px;letter-spacing:1px}.brand svg{color:#89deca}button,input,textarea,select{font:inherit;color:inherit}button{border:0;cursor:pointer;border-radius:9px;padding:10px 17px;background:#eaf0f4;color:#476277;font-weight:bold}button:hover{filter:brightness(.95)}button:disabled{opacity:.6;cursor:default}nav button{color:#d4e4ea;background:none;padding:8px 0}button.primary{background:#188269;color:white}main{padding-bottom:60px}.intro{margin:32px 0 26px}small,p,.hint{color:#70849a}small{font-size:12px;letter-spacing:2.5px}h1{font-size:29px;margin:10px 0}h2{margin:0;font-size:21px}p{margin:10px 0 18px}.intro p{font-size:16px}.pill{display:inline-block;color:#147960;background:#e7f4ef;border-radius:40px;padding:5px 13px;font-size:14px}.off{color:#80570f;background:#fff2d9}.cards{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;margin-bottom:28px}.box,dialog{background:white;border:1px solid #dee6ed;border-radius:16px;padding:20px}.cards b{display:block;margin-top:10px;font-size:31px;line-height:1.35}.cards b.ip{font-size:17px;margin-top:18px}.library{padding:22px}.toolbar{margin-top:20px;flex-wrap:wrap}.hint,.msg{font-size:14px}.msg{color:#a14825;overflow-wrap:anywhere}article,.foot{border-top:1px solid #e7edf2;margin-top:16px;padding-top:16px;overflow-wrap:anywhere}article .row{flex-wrap:wrap}article button{padding:7px 12px;font-size:14px}.result{margin-top:10px;background:#f6f9fb;padding:12px;border-radius:8px}dialog{width:min(610px,95vw);max-height:92dvh;color:inherit;padding:24px}dialog::backdrop{background:#0b223366}label{display:block;margin:14px 0 6px;font-weight:bold}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #ccd9e2;border-radius:8px;padding:10px;background:white}textarea{resize:vertical}input{accent-color:#188269}#types{display:flex;flex-wrap:wrap;gap:8px}#types label{margin:0;border-radius:8px;background:#eff3f6;padding:7px 11px;font-weight:normal;cursor:pointer}#types label:has(:checked){background:#dff4ec;color:#08715c}.close{background:none;padding:0 8px;font-size:23px}.end{margin-top:16px}.end span{flex:1}.end button{flex-shrink:0}#files{border-style:dashed;background:#f7fafc}.hint label,label.hint{font-weight:normal}[hidden]{display:none!important}
+@media(max-width:620px){nav,main{padding-left:15px;padding-right:15px}nav{height:68px}.brand{font-size:18px}h1{font-size:23px}.box{padding:14px}.cards{grid-template-columns:1fr 1fr;margin-bottom:16px}.cards .box:last-child{grid-column:span 2;display:flex;align-items:center;gap:15px}.cards b.ip{margin:0}.toolbar button{font-size:13px;padding:9px 11px}dialog{padding:16px}}
+#brief{width:min(720px,96vw)}#sceneTabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#sceneTabs button{font-size:14px;padding:7px 12px;font-weight:500}#sceneTabs [aria-pressed=true]{background:#183847;color:#fff}
+#types{display:grid;grid-template-columns:1fr 1fr;gap:7px}#types label{display:flex;align-items:center;gap:6px;border:1px solid #dce5ea;background:white;padding:9px;font-size:14px}#types label:has(:checked){border-color:#49a78d}#types input{width:16px;height:16px;flex:none}#selection{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#selection button{font-size:13px;padding:4px 9px;border-radius:6px;font-weight:500;color:#12674f;background:#e5f5ef}
+#tips section{margin:8px 0;background:#f4f8fa;border-radius:9px;padding:10px 13px;color:#466073;font-size:14px}#tips strong{color:#147960}#sceneCount{font-size:13px;font-weight:normal}#other{margin-top:8px}@media(max-width:535px){#types{grid-template-columns:1fr}#sceneTabs{display:grid;grid-template-columns:1fr 1fr}#sceneTabs button{padding:6px}}
+ #topic{margin:4px 0 8px;width:100%}#methodHint{margin-bottom:6px}#types .sub{grid-column:1/-1;font-size:13px;font-weight:bold;color:#486579;margin-top:4px}#sceneTabs{display:grid;grid-template-columns:repeat(3,1fr)}#sceneTabs button{padding:7px 3px}@media(max-width:535px){#sceneTabs{grid-template-columns:repeat(2,1fr)}} </style>
+<header><nav><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h22v22H2zM7 8h12M7 13h12M7 18h7"/></svg>点石 · 本机脚本试跑</div><button id="settings" hidden>⚙ 模型设置</button><span id="role"></span></nav></header>
+<main><section id="lan" hidden class="box" style="margin-top:22px;border-left:4px solid #188269"><div class="row toolbar" style="margin:0"><strong>局域网 · 组员专用入口</strong><button class="primary" hidden id="share">复制团队链接</button></div><div class="hint" id="lanTip"></div></section><section class="intro"><small>SCRIPT STUDIO / DOUYIN</small><h1>七个 IP 本机试跑</h1><p>选择 IP 和场景，填写备注或添加素材。通过本机登录的 Codex 联网生成，编辑后下载 Word。</p><span class="pill" id="status">本机模式</span><div class="row toolbar"><span id="balance" class="hint"></span><button id="ask" disabled>申请加次</button></div><div id="feedback" class="hint"></div></section>
+<div class="cards"><div class="box"><span class="hint">提交需求</span><b id="total">0</b></div><div class="box"><span class="hint">已生成脚本</span><b id="done">0</b></div><div class="box"><span class="hint">可选 IP</span><b class="ip" id="ipname">—</b></div></div>
+<section class="box" id="approvals" hidden style="margin-bottom:20px"></section><section class="box library"><div class="row"><h2 id="heading">脚本库</h2><button class="primary" id="add" disabled>＋ 新建脚本</button></div><div class="row toolbar"><button id="demo">下载 Word 排版示例</button></div><div id="teamTip" class="foot hint" hidden></div><div id="errors" class="msg" role="alert"></div><div id="list"></div><div class="foot hint" id="info"></div></section></main>
+<dialog id="extra"><form id="extraForm"><div class="row"><h2>申请今日额外次数</h2><button class="close" type="button" aria-label="关闭">×</button></div><p id="address"></p><label for="applicant">申请人</label><input id="applicant" required maxlength="30"><label for="count">申请次数</label><input id="count" type="number" min="1" max="100" required value="1"><label for="reason">用途</label><textarea id="reason" required maxlength="250" placeholder="例如，下午补拍两条工地案例"></textarea><div class="row end"><span class="msg" id="askMsg"></span><button class="primary">提交申请</button></div></form></dialog><dialog id="setup"><form id="modelForm"><div class="row"><h2>模型设置</h2><button class="close" type="button" aria-label="关闭">×</button></div>
+<label>OpenAI · GPT-6.3 Astra</label><div class="hint">推理强度固定为中等（medium）</div>
+<label for="secret">API Key</label><input id="secret" type="password" autocomplete="new-password"><div class="hint" id="keyhint"></div>
+<p class="hint">每个访问 IP 地址每天 3 次。按北京时间零点重置，追加次数当天有效。每种拍摄场景调用一次，调用失败也计次。</p>
+<label><input type="checkbox" id="enabled"> 启用自动生成</label><div class="hint">密钥使用本机 Windows 账户加密。保存时不调用模型，首次生成时验证。</div>
+<div class="row end"><button type="button" id="clear">移除密钥</button><span class="msg" id="modelMsg"></span><button class="primary">保存设置</button></div></form></dialog>
+<dialog id="brief"><form id="request"><div class="row"><h2>新建脚本</h2><button class="close" type="button" aria-label="关闭">×</button></div>
+<label for="ip">01　选择 IP</label><select id="ip" required></select>
+<div class="row" style="margin-top:16px"><b>02　拍摄场景</b><span id="sceneCount" aria-live="polite"></span></div><div class="hint">先选内容大类和视频主题，再勾选拍法。可跨主题多选。每个场景单独出稿。</div><div id="sceneTabs" role="group" aria-label="内容大类"></div><label for="topic">视频主题</label><select id="topic"></select><div class="hint" id="methodHint"></div><div id="types"></div><input hidden id="other" maxlength="99" placeholder="填写自定义场景、出镜人物和拍法"><div id="selection"></div><div id="tips"></div>
+<label for="files">03　上传图片或视频</label><input id="files" type="file" multiple accept="image/*,video/*"><div class="hint">最多 12 个文件，共 5 GB。图片及视频抽帧供 Codex 分析，不读取声音。可只填备注。</div>
+<label for="notes">04　备注</label><textarea id="notes" maxlength="10000" rows="4" placeholder="例如，长沙三层别墅，现住三人，未来作婚房。设计师带看时讲四套间的取舍，一镜到底的旁白讲信任。"></textarea>
+<label for="person">提交人</label><input id="person" required maxlength="30" placeholder="填写姓名或昵称">
+<label class="hint"><input type="checkbox" id="agree" required> 我已获得授权并去除敏感信息。<b id="dest"></b> 本机使用者均可查看试跑记录。</label>
+<div class="row end"><span class="msg" id="progress" role="status"></span><button class="primary" id="submitBtn">用 Codex 生成</button></div></form></dialog>
+<dialog id="editor" style="width:min(740px,96vw)"><div class="row"><strong id="titleEdit"></strong><button class="close">×</button></div><p class="hint" id="noteEdit"></p><textarea style="height:48vh" id="draft" maxlength="17999"></textarea><div class="row"><span id="errEdit" class="msg"></span><button class="primary" id="saveEdit">保存正文</button></div></dialog><script>
+const $=id=>document.getElementById(id),owner='__OWNER__',headers=owner?{'x-owner':owner}:{'x-brief':location.hash.slice(1)}
+let cfg={},selectedProvider,busy=false,previous='',receipts=JSON.parse(localStorage.getItem('dsOrders')||'[]')
+async function api(path,data,doc=false){
+ const raw=data instanceof File
+ const r=await fetch('/'+path,{method:data?'POST':'GET',headers:{...headers,'Content-Type':raw?'application/octet-stream':'application/json'},body:raw?data:JSON.stringify(data)})
+ if(!r.ok)throw Error((await r.json()).error||'请刷新页面，或重新打开负责人提供的完整链接')
+ return doc?r.blob():r.json()
+}
+function node(parent,tag,value='',cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e}
+function error(e){$('errors').textContent=e.message}
+async function download(data,title){try{let a=document.createElement('a');a.href=URL.createObjectURL(await api('download',data,true));a.download=title.replace(/[\\/:*?"<>|]/g,'_').slice(0,100)+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(e){error(e)}}
+$('demo').onclick=()=>download({demo:true},'点石脚本排版示例')
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.invite);$('share').textContent='已复制团队链接';setTimeout(()=>$('share').textContent='复制团队链接',2200)}catch{prompt('复制完整团队链接，请勿外传',cfg.invite)}}
+let lastRequests=''
+function quotaUI(){
+ const mine=cfg.requests.find(r=>r.addr===cfg.addr)
+ $('balance').textContent='本机 '+cfg.addr+'　今日剩余 '+cfg.left+' / '+cfg.limit+' 次 · 已用 '+cfg.used+' · 预留 '+cfg.reserved
+ $('ask').disabled=mine?.status==='pending'
+ $('ask').textContent=$('ask').disabled?'等待审批':'申请加次'
+ $('feedback').textContent=mine?({pending:'已向负责人申请 '+mine.count+' 次',approved:'已批准增加 '+mine.grant+' 次，当天有效',denied:'申请未通过'})[mine.status]:'每个 IP 地址每天 3 次，按北京时间零点重置。每种拍摄场景占用一次。'
+ if(!owner||lastRequests===JSON.stringify(cfg.requests))return
+ lastRequests=JSON.stringify(cfg.requests)
+ const box=$('approvals');box.replaceChildren();box.hidden=!cfg.requests.length
+ node(box,'h2','今日加次审批 · '+cfg.requests.filter(x=>x.status==='pending').length+' 条待处理')
+ for(const r of cfg.requests){
+ const a=node(box,'article');node(a,'strong',r.person+'　'+r.addr+'　申请 '+r.count+' 次')
+ node(a,'div',r.time+'　'+r.reason,'hint')
+ if(r.status!=='pending'){node(a,'span',r.grant?'已批准 '+r.grant+' 次':'未通过','pill');continue}
+ const row=node(a,'div','','row end'),num=node(row,'input');num.type='number';num.value=num.max=r.count;num.min=1;num.style.width='90px';num.setAttribute('aria-label','批准次数')
+ const act=async grant=>{try{if(grant!==0&&(!num.checkValidity()||!grant))throw Error('请填写 1 至 '+r.count+' 次');await api('decide',{id:r.id,grant});await refresh()}catch(e){alert(e.message)}}
+ node(row,'button','拒绝').onclick=()=>act(0)
+ node(row,'button','批准加次','primary').onclick=()=>{if(num.valueAsNumber>=1)act(num.valueAsNumber);else num.reportValidity()}
+ }}
+$('ask').onclick=()=>{$('address').textContent=cfg.addr+' · 审批通过后立即生效，当天有效。';$('applicant').value=$('person').value;$('askMsg').textContent='';$('extra').showModal()}
+$('extraForm').onsubmit=async e=>{e.preventDefault();try{await api('ask',{person:$('applicant').value,count:$('count').valueAsNumber,reason:$('reason').value});$('extra').close();e.target.reset();await refresh()}catch(e){$('askMsg').textContent=e.message}}
+
+function render(items){
+ $('status').textContent='Codex · GPT-6.3 Astra · 中 · 使用 ChatGPT 账号用量'
+ $('ask').hidden=true;$('lan').hidden=true
+ $('total').textContent=items.length;$('done').textContent=items.reduce((n,j)=>n+j.outputs.length,0)
+ $('info').textContent='记录存放在本机脚本试跑文件夹。每个场景独立生成。生成完成后可编辑、下载 Word。'
+ if(previous===JSON.stringify(items))return
+ previous=JSON.stringify(items);$('list').replaceChildren()
+ for(const j of items){
+ const a=node($('list'),'article'),top=node(a,'div','','row')
+ node(top,'strong',j.ip+' · '+j.person);node(top,'span',({queued:'排队中',working:'生成中',ready:'已完成',failed:'生成失败'})[j.phase],'pill'+(j.phase==='failed'?' off':''))
+ node(a,'div',j.stamp.slice(0,16).replace(/(\d\d)-(\d\d)$/,'$1:$2')+'　'+j.kinds.join(' / ')+'　'+j.model,'hint')
+ if(j.notice&&j.phase!=='ready')node(a,'div',j.notice,j.phase==='failed'?'msg':'hint')
+ if(j.warn)node(a,'div',j.warn,'msg')
+ j.outputs.forEach((o,n)=>{let row=node(a,'div','','row result');node(row,'span',o.kind+' · '+o.title);const b=node(row,'button','查看与编辑');b.disabled=j.phase==='working'||j.phase==='queued';b.onclick=()=>{ $('draft').value=o.script.join('\n');$('titleEdit').textContent=j.ip+' · '+o.kind;$('noteEdit').textContent=j.note||'未填备注';$('editor').showModal();$('errEdit').textContent='';$('saveEdit').onclick=async()=>{try{await api('edit',{id:j.id,n,text:$('draft').value});await refresh();$('editor').close()}catch(e){$('errEdit').textContent=e.message}}};node(row,'button','下载 Word','primary').onclick=()=>download({id:j.id,ticket:receipts.find(x=>x.id===j.id)?.ticket,n},j.ip+'-'+o.kind+'-'+o.title)})
+ if(owner&&j.phase==='failed')node(a,'button','重试未完成部分').onclick=async()=>{if(confirm('重试将再次使用 Codex 用量，继续吗？'))try{await api('retry',{id:j.id});await refresh()}catch(e){error(e)}}
+ }}
+async function refresh(){const v=await api('list',{receipts:owner?[]:receipts});Object.assign(cfg,v);render(v.items)}
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+$('settings').onclick=()=>{$('enabled').checked=cfg.active;$('modelMsg').textContent='';$('secret').placeholder=cfg.configured?'已保存，留空保留原密钥':'填写 OpenAI API Key';$('clear').hidden=!cfg.configured;$('setup').showModal()}
+$('setup').onclose=()=>$('secret').value=''
+async function save(clear){try{await api('setup',{provider:'openai',active:!clear&&$('enabled').checked,key:$('secret').value.trim(),clear});$('setup').close();await refresh()}catch(e){$('modelMsg').textContent=e.message}}
+$('modelForm').onsubmit=e=>{e.preventDefault();save(false)}
+$('clear').onclick=()=>{if(confirm('移除当前密钥并暂停自动生成？'))save(true)}
+$('add').onclick=()=>{selectedProvider=cfg.provider;$('dest').textContent='同意将备注、IP 创作资料、历史标题和图片或视频抽帧发送至 Codex，使用当前 ChatGPT 账号用量。';$('agree').checked=false;$('submitBtn').disabled=!cfg.active||!cfg.left;$('progress').textContent=!cfg.active?'模型未启用，请先由负责人设置。':!cfg.left?'今日次数已用完，可回首页申请加次。':'';updateScenes();$('brief').showModal();$('brief').scrollTop=0}
+$('brief').oncancel=e=>{if(busy)e.preventDefault()}
+$('request').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ const files=[...$('files').files],selected=[...$('types').querySelectorAll(':checked')].map(x=>x.value),person=$('person').value.trim(),notes=$('notes').value.trim()
+ if(selected.length>cfg.left){$('progress').textContent='剩余 '+cfg.left+' 次，请减少场景或回首页申请加次。';return}
+ if(!selected.length||!person||(!files.length&&!notes)){ $('progress').textContent='请选拍摄场景、填写提交人，并提供素材或备注。';return}
+ const controls=[...e.target.elements];busy=true;controls.forEach(x=>x.disabled=true)
+ try{
+ $('progress').textContent='准备提交…'
+ const {id}=await api('start',{ip:$('ip').value,person,selected,other:$('other').value,notes,provider:selectedProvider,consent:$('agree').checked,files:files.map(({name,size})=>({name,size}))})
+ for(const [i,f] of files.entries()){$('progress').textContent='上传中 '+(i+1)+' / '+files.length+'，请勿关闭';await api('upload?id='+id+'&i='+i,f)}
+ const r=await api('finish?id='+id,{})
+ receipts=[{id,ticket:r.ticket},...JSON.parse(localStorage.getItem('dsOrders')||'[]')].slice(0,100);localStorage.setItem('dsOrders',JSON.stringify(receipts));localStorage.setItem('dsName',person)
+ $('brief').close();e.target.reset();showTopic();updateScenes();$('other').hidden=true;$('other').required=false;$('person').value=person;refresh().catch(error)
+ }catch(e){$('progress').textContent=e.message}finally{busy=false;controls.forEach(x=>x.disabled=false)}
+}
+const choices=[],tabs=[]
+const quick='IP 不出镜／混剪',matches=(x,g)=>g===quick?x.mix:x.group===g
+let activeGroup
+function showGroup(group){
+ activeGroup=group
+ for(const [g,b] of tabs)b.setAttribute('aria-pressed',String(g===group))
+ const t=$('topic');t.replaceChildren()
+ for(const topic of new Set(cfg.scenes.filter(x=>matches(x,group)).map(x=>x.topic)))node(t,'option',topic)
+ t.onchange=showTopic;showTopic()
+}
+function showTopic(){
+ const t=$('topic').value
+ $('methodHint').textContent=(activeGroup===quick?'可用库存素材或后期配音，无需另约 IP。':'')+'选择拍法与出镜组合'
+ for(const [x,c] of choices)c.parentElement.hidden=x.topic!==t||!matches(x,activeGroup)
+ for(const b of $('types').querySelectorAll('.sub'))b.hidden=b.dataset.topic!==t||activeGroup===quick
+}
+function updateScenes(){
+ const chosen=choices.filter(([,c])=>c.checked),custom=chosen.some(([x])=>x.name==='其他')
+ $('other').hidden=!custom;$('other').required=custom
+ $('sceneCount').textContent='已选 '+chosen.length+' 份';$('sceneCount').className=chosen.length>cfg.left?'msg':'hint'
+ $('selection').replaceChildren();$('tips').replaceChildren()
+ for(const [x,c] of chosen){const b=node($('selection'),'button',x.name+'  ×');b.type='button';b.setAttribute('aria-label','移除'+x.name);b.onclick=()=>{c.checked=false;updateScenes()}
+ const card=node($('tips'),'section');
+ if(x.label==='设计师单人讲解'){
+ node(card,'strong','本条由设计师讲，'+$('ip').value+' 本人不出镜。')
+ const change=node(card,'button','改为所选 IP 本人讲解');change.type='button';change.onclick=()=>{const match=choices.find(([v])=>v.topic===x.topic&&v.label==='高管单人讲解');if(match){c.checked=false;match[1].checked=true;updateScenes()}}
+ }else if(x.label==='高管单人讲解')node(card,'strong','主讲人　'+$('ip').value)
+ node(card,'strong',x.group+' · '+x.name);node(card,'div','核心要点　'+x.focus);node(card,'div','拍摄提醒　'+x.camera)}
+ for(const [g,b] of tabs){let n=chosen.filter(([x])=>matches(x,g)).length;b.textContent=g+(n?' · '+n:'')}
+}
+function buildScenes(){
+ for(const g of [...new Set(cfg.scenes.map(x=>x.group).filter(g=>g!=='自定义')),quick,'自定义']){const b=node($('sceneTabs'),'button',g);b.type='button';b.onclick=()=>showGroup(g);tabs.push([g,b])}
+ let prev='';const order=['客户在场','设计师在场','IP 在场','IP 不到场'];cfg.scenes.sort((a,b)=>a.topic.localeCompare(b.topic,'en')||order.indexOf(a.section)-order.indexOf(b.section))
+ for(const x of cfg.scenes){if(x.section&&prev!==x.topic+x.section){const sub=node($('types'),'div',x.section,'sub');sub.dataset.topic=x.topic;prev=x.topic+x.section}
+ const l=node($('types'),'label'),c=node(l,'input');c.type='checkbox';c.value=x.name;l.append(x.label==='设计师单人讲解'?'设计师单讲（IP 不出镜）':x.label==='高管单人讲解'?'所选 IP 本人讲解':x.section&&x.section!=='IP 不到场'&&!x.label.includes('摆拍')?(x.label.includes('采访')?'坐拍 · ':'走拍 · ')+x.label:x.label);l.title=x.focus+' '+x.camera;c.onchange=updateScenes;choices.push([x,c])}
+ showGroup(tabs[0][0]);updateScenes()
+}
+async function init(){
+ cfg=await api('config');$('settings').hidden=true;$('role').hidden=!!owner;$('role').textContent='团队版'
+ $('person').value=localStorage.getItem('dsName')||'';$('heading').textContent=owner?'脚本库':'我的脚本库'
+ $('ipname').textContent=cfg.ips.join('、')||'暂未添加'
+ cfg.ips.forEach(x=>node($('ip'),'option',x))
+ buildScenes();$('ip').onchange=updateScenes
+ $('add').disabled=false;await refresh();setInterval(()=>{if(!document.hidden)refresh().catch(error)},4500)
+}
+init().catch(e=>{
+ error(e)
+ $('status').textContent=owner?'请刷新负责人页面':'团队连接失败'
+ if(!owner){
+ $('teamTip').hidden=false
+ $('teamTip').textContent='请向负责人获取「复制团队链接」生成的完整地址，保留 # 及后面所有字符。'
+ node($('teamTip'),'button','粘贴完整团队链接').onclick=()=>{
+ const v=prompt('粘贴负责人发来的完整团队链接')?.trim()
+ if(!v)return
+ try{const u=new URL(v);if(u.origin!==location.origin||!/^#[A-Za-z0-9_-]{32}$/.test(u.hash))throw Error()
+ location.hash=u.hash;location.reload()}catch{alert('链接地址不匹配或不完整，请重新复制。')}
+ }
+ }
+})
+</script></html>

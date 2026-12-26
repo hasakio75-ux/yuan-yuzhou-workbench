@@ -1,0 +1,6 @@
+const fs=require('fs')
+let s=fs.readFileSync('verify-api.cjs','utf8').replace("'studio.html','writer.cjs'","'studio.html','quota.cjs','writer.cjs'").replaceAll("'qwen'","'openai'").replace('https://dashscope.aliyuncs.com/','https://api.openai.com/v1/responses').replace('let input=JSON.parse(o.body).messages[1].content',"let b=JSON.parse(o.body);assert.equal(b.model,'gpt-6.3-astra');assert.equal(b.reasoning.effort,'medium');let input=b.input[0].content").replaceAll("'image_url'","'input_image'").replace('choices:[{message:{content:JSON.stringify(fixture)}}]',"output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(fixture)}]}]").replace(" console.log('PASS')", 
+" let q=await post('list',{});assert.equal(q.left,1);assert.equal(q.limit,3);await post('ask',{person:'测试',count:3,reason:'补拍'});const a=(await post('list',{},true)).requests[0];let d={id:a.id,grant:2};await post('decide',d,false,true);await post('decide',d,true);await post('decide',d,true,true);assert.equal((await post('list',{})).left,3);await post('start',data);console.log('PASS')")
+fs.writeFileSync('verify-api.cjs',s)
+s=fs.readFileSync('writer.cjs','utf8').replace(" s.phase='queued';s.notice='';save", " delete s.inFlight;s.phase='queued';s.notice='';save")
+fs.writeFileSync('writer.cjs',s)

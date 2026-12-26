@@ -1,0 +1,28 @@
+const fs=require('fs'),path=require('path')
+const backup=fs.mkdtempSync(path.join(require('os').tmpdir(),'ds-before-scenes-'))
+let s
+function read(n){fs.copyFileSync(n,path.join(backup,n));s=fs.readFileSync(n,'utf8')}
+function rep(a,b){if(!s.includes(a))throw Error(a);s=s.replace(a,b)}
+function write(n){fs.writeFileSync(n,s)}
+read('team.cjs')
+s=s.replace(/const types=\[.*\]/,"const scenes=require('./scenes.json'),types=scenes.map(x=>x.name)")
+rep('ips:ips(),types,','ips:ips(),types,scenes,')
+rep('selected.length<=8','selected.length<=types.length&&new Set(selected).size===selected.length')
+rep("const kinds=j.selected.map(t=>t==='其他'?j.other:t)","const kinds=j.selected.map(t=>t==='其他'?'自定义 · '+j.other.trim():t)")
+s=s.replaceAll('## 视频类型','## 拍摄场景').replaceAll('减少类型','减少场景').replaceAll('每种类型独立出一条','每个场景独立出一条').replace('含标题、开场、完整口播或配音、现场拍法和时长','按所选出镜分工提供标题、开场、相应台词或字幕、现场拍法和时长')
+write('team.cjs')
+read('writer.cjs')
+rep("const instructions=","const sceneFor=kind=>require('./scenes.json').find(x=>x.name===kind)\nconst instructions=")
+rep("默认60至90秒，一秒约3到4个汉字。","按场景确定时长，有口播时默认60至90秒，一秒约3到4个汉字。所选拍摄场景的出镜分工、拍法和正文形式优先于IP习惯。高管即所选IP。未选高管不得另加高管台词或出镜。严格执行场景要求，script按正文形式分段；多人时逐句标角色，客户只写开放提问、真实回答留位和条件追问，不代写客户证言。无配音场景在script写分镜字幕或画面提示，禁止口播；IP配音场景script只给可朗读旁白。shots写对应人物动作、取景及时间，direction交代动线和机位。")
+rep("d.script.join('').length<50","d.script.join('').length<(content[0].text.includes('无口播配音')||content[0].text.includes('只写画面字幕')?4:50)")
+rep("视频类型:j.kinds[i],本单其他类型:","拍摄场景:j.kinds[i],场景要求:sceneFor(j.kinds[i]),本单其他场景:")
+rep("op:'doc',dir:j.dir","op:'doc',scene:sceneFor(j.kinds[i]),dir:j.dir")
+write('writer.cjs')
+read('制作.py')
+rep("    heading('配音全文' if '配音' in req['kind'] else '现场口播')","    scene=req.get('scene') or {}\n    if scene:line(scene['group']+'    /    '+scene['name'],11,'146657',True)\n    heading(scene.get('heading') or ('配音全文' if '配音' in req['kind'] else '现场口播'))")
+rep("    line(data['direction'])","    if scene:\n        line('内容重点    '+scene['focus'],10)\n        line('拍摄提醒    '+scene['camera'],10)\n    line(data['direction'])")
+write('制作.py')
+read('verify-api.cjs')
+s=s.replace("'studio.html','quota.cjs'","'studio.html','scenes.json','quota.cjs'").replace("['案例讲解','一镜到底＋配音']","['客户＋设计师＋高管采访','一镜到底＋IP配音']").replace("console.log('frames',","assert(JSON.parse(input[0].text).场景要求.camera);console.log('frames',")
+write('verify-api.cjs')
+console.log(backup)

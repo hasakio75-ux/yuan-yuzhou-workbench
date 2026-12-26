@@ -1,0 +1,31 @@
+const permitted=r=>owner||cfg.user.rights.includes(r)
+let editId=''
+function editUser(u={}){
+ editId=u.id||'';$('accountMsg').textContent='';$('username').value=u.name||'';$('newPass').value='';$('newPass').required=!editId;$('pwLabel').textContent=editId?'重置密码（留空不变）':'初始密码'
+ $('on').checked=u.enabled!==false;$('manager').checked=!!u.admin;$('manager').onchange()
+ for(const c of $('rights').querySelectorAll('input'))c.checked=!!u.rights?.includes(c.value)
+ $('scope').replaceChildren()
+ for(const ip of cfg.ips){const l=node($('scope'),'label'),c=node(l,'input');c.type='checkbox';c.value=ip;c.checked=!!u.allowed?.includes(ip);l.append(ip)}
+ for(const b of $('users').children)b.setAttribute('aria-pressed',String(b.dataset.id===editId))
+}
+function drawUsers(list,id){
+ $('users').replaceChildren()
+ for(const u of list){const b=node($('users'),'button',u.name+' · '+(u.admin?'管理员':'组员')+(u.enabled?'':' · 已停用'));b.dataset.id=u.id;b.disabled=u.id===cfg.user.id;b.onclick=()=>editUser(u)}
+ editUser(list.find(x=>x.id===id))
+}
+$('manager').onchange=()=>$('grants').hidden=$('manager').checked
+$('newUser').onclick=()=>editUser()
+for(const id of ['allIps','noneIps'])$(id).onclick=()=>{for(const c of $('scope').querySelectorAll('input'))c.checked=id==='allIps'}
+$('manage').onclick=async()=>{try{drawUsers((await api('accounts',{})).users);$('accounts').showModal()}catch(e){error(e)}}
+$('accountForm').onsubmit=async e=>{e.preventDefault()
+ const values=id=>[...$(id).querySelectorAll('input:checked')].map(x=>x.value)
+ try{const name=$('username').value.trim(),v=await api('accounts',{op:'save',id:editId,name,password:$('newPass').value,enabled:$('on').checked,admin:$('manager').checked,rights:values('rights'),allowed:values('scope')})
+ drawUsers(v.users,v.users.find(x=>x.name===name).id);$('accountMsg').textContent='已保存 '+name
+ }catch(e){$('accountMsg').textContent=e.message}}
+$('accounts').onclose=()=>$('newPass').value=''
+$('passwd').onclick=()=>{$('pwMsg').textContent='';$('pwBox').showModal()}
+$('pwBox').onclose=()=>$('pwForm').reset()
+$('pwForm').onsubmit=async e=>{e.preventDefault();try{if($('nextPw').value!==$('againPw').value)throw Error('两次密码不一致');await api('password',{old:$('oldPw').value,password:$('nextPw').value});location.replace('/')}catch(e){$('pwMsg').textContent=e.message}}
+$('logout').onclick=async()=>{try{await api('logout',{});location.replace('/')}catch(e){error(e)}}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.user)refresh().catch(error)})

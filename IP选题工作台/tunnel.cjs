@@ -1,0 +1,2 @@
+const cp=require('child_process')
+module.exports=()=>cp.spawn('C:/Windows/System32/OpenSSH/ssh.exe',['-F','none','-T','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=online.host','-o','HostKeyAlgorithms=ssh-ed25519','-o','BatchMode=yes','-o','PubkeyAuthentication=no','-o','ServerAliveInterval=25','-o','ServerAliveCountMax=3','-o','ExitOnForwardFailure=yes','-R','80:127.0.0.1:17372','nokey@localhost.run'],{cwd:__dirname,windowsHide:true})

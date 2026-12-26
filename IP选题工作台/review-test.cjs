@@ -1,0 +1,25 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
+;(async()=>{
+const url=fs.readFileSync('../团队拍摄需求/审片工作台入口.txt','utf8').trim()
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try{
+const page=await browser.newPage()
+page.on('pageerror',e=>console.log('ERR',e.message))
+page.on('console',e=>{if(e.type()==='error')console.log(e.text())})
+await page.goto(url)
+await page.waitForFunction(()=>document.querySelector('#badge').innerText.includes('Astra'),null,{timeout:5000});await page.setViewportSize({width:390,height:844});console.log(await page.evaluate(()=>[document.body.scrollWidth,document.querySelectorAll('select').length]))
+console.log('team',await page.locator('#badge').innerText(),await page.locator('#config').isVisible())
+await page.click('#add')
+await page.selectOption('#account','点石k总带你搞装修',{timeout:3000})
+await page.setInputFiles('#pick','../审片84/preview.mp4')
+await page.click('#submit')
+await page.waitForFunction(()=>document.querySelector('#state').innerText==='已完成',null,{timeout:18000})
+assert((await page.locator('#desc').innerText()).includes('点石k总带你搞装修'));assert((await page.locator('#history').innerText()).includes('点石k总带你搞装修'));console.log('IP verified');console.log(await page.locator('#status').innerText(),await page.locator('#out').innerText())
+await page.locator('#out button').filter({hasText:'单帧'}).first().click()
+await page.waitForTimeout(500)
+console.log('seek',await page.locator('video').evaluate(v=>[v.currentTime,v.readyState]))
+await page.goto(url.replace('192.168.1.62','127.0.0.1'))
+await page.click('#settings',{timeout:4000});await page.waitForSelector('#key',{timeout:4000});console.log('admin visible')
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
+

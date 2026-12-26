@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点石家装 · 团队收件箱</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#f3f5f1;color:#203e36;margin:0;font:15px/1.7 "Microsoft YaHei",sans-serif}main{max-width:960px;margin:42px auto;padding:0 22px}header{display:flex;justify-content:space-between;align-items:center}h1{margin:0 0 16px;font-size:28px}section{background:#103f36;color:white;border-radius:17px;padding:22px 26px;margin-bottom:30px}p{margin:4px 0 12px}small{font-size:13px;color:#61766e}section small{color:#bfdbcc}input,button{font:inherit;border:0;border-radius:8px;padding:10px 16px}button{cursor:pointer;background:#15684f;color:white}button:hover{filter:brightness(.93)}section button{background:#f4e5bd;color:#163e33}input{flex:1;min-width:0;background:#ffffff17;color:white;font:15px monospace}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}article{border-radius:14px;border:1px solid #dce5de;background:white;padding:20px 23px;margin:13px 0;overflow-wrap:anywhere}strong{font-size:18px}article button+button,#refresh{background:#e2ece6;color:#145745}h2{font-size:20px;margin:0}aside{padding:56px 28px;text-align:center;background:white;border-radius:12px}summary{cursor:pointer;margin:18px 0;color:#536f65}#status{color:#906130}a{color:#14674f}button:disabled{opacity:.4}textarea{width:100%;height:120px}#state{color:#a33}
+</style><main><header><h1>点石家装 · 团队收件箱</h1><small>仅负责人电脑可见</small></header>
+<section><b>组员提交入口</b><p>将下方完整链接发给同一办公网络的组员。链接含访问凭证，请勿公开转发。</p><div class="row"><input readonly aria-label="团队链接" id="url"><button id="share">复制团队链接</button></div><small>电脑需保持开机、联网且不休眠。若地址变化，重新复制链接。仅在可信网络内提交脱敏素材。</small></section>
+<header><h2 id="title">待处理</h2><button id="refresh">刷新收件箱</button></header><p id="status">复制创作指令后，在本机 Codex 中粘贴发送，出稿后手动标记完成。</p><p id="state"></p><textarea id="manual" hidden readonly></textarea><div id="list"></div><details><summary id="summary"></summary><div id="history"></div></details></main>
+<script>
+const $=id=>document.getElementById(id)
+async function copy(s){try{await navigator.clipboard.writeText(s);$('status').textContent='已复制';$('manual').hidden=true}catch{$('manual').value=s;$('manual').hidden=false;$('manual').select();$('status').textContent='请按 Ctrl+C 复制'}}
+async function request(url,id){let r=await fetch(url,{headers:{'x-owner':'__OWNER__'},method:id?'POST':'GET',body:id?JSON.stringify({id}):undefined});if(!r.ok)throw Error('请重新加载页面');return r.json()}
+function card(j){let el=document.createElement('article')
+function tag(t,s,parent=el){let x=document.createElement(t);x.textContent=s;parent.append(x);return x}
+tag('strong',j.person+' · '+j.ip);tag('p',j.kinds.join('、')+'　 /　'+j.n+' 份素材'+(j.word?'　 /　分别导出 Word':''))
+tag('small',j.stamp+'　回执 '+j.id.slice(0,8).toUpperCase());let row=tag('div','');row.className='row';row.style.marginTop='12px'
+tag('button','复制创作指令',row).onclick=()=>copy(j.cmd)
+tag('button','复制文件夹路径',row).onclick=()=>copy(j.dir)
+tag('button',j.done?'恢复待办':'标记完成',row).onclick=async()=>{await request('/status',j.id);load()}
+return el}
+async function load(){try{let {invite,items}=await request('/inbox')
+$('state').textContent='';$('url').value=invite||'等待办公 WLAN 连接…';$('share').disabled=!invite
+let pending=items.filter(j=>!j.done),done=items.filter(j=>j.done);$('title').textContent='待处理 · '+pending.length
+$('list').replaceChildren(...pending.map(card));$('history').replaceChildren(...done.map(card));$('summary').textContent='已完成 · '+done.length
+if(!pending.length)$('list').innerHTML='<aside>暂无待处理需求<br><small>组员提交后，这里会自动显示。每 15 秒刷新一次。</small></aside>'}catch{$('state').textContent='服务连接失败，请重新打开团队收件箱。'}}
+$('share').onclick=()=>copy($('url').value);$('refresh').onclick=load;load();setInterval(load,15000)
+</script></html>

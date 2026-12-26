@@ -1,0 +1,13 @@
+const fs=require('fs')
+let s=fs.readFileSync('studio.html','utf8')
+function cut(a,b,v){let i=s.indexOf(a),j=s.indexOf(b,i);if(i<0||j<0)throw Error(a);s=s.slice(0,i)+v+'\n'+s.slice(j)}
+cut('<label for="provider"', '<label for="secret"', '<label>OpenAI · GPT-6.3 Astra</label><div class="hint">推理强度固定为中等（medium）</div>')
+cut('<label for="limit"', '<label><input type="checkbox" id="enabled"', '<p class="hint">每个访问 IP 地址每天 3 次。按北京时间零点重置，追加次数当天有效。每种视频类型调用一次，调用失败也计次。</p>')
+s=s.replace('切换平台会替换原密钥，原平台排队任务将暂停。','').replace('</span></section>','</span><div class="row toolbar"><span id="balance" class="hint"></span><button id="ask" disabled>申请加次</button></div><div id="feedback" class="hint"></div></section>').replace('<section class="box library">','<section class="box" id="approvals" hidden style="margin-bottom:20px"></section><section class="box library">')
+s=s.replace('<dialog id="setup">','<dialog id="extra"><form id="extraForm"><div class="row"><h2>申请今日额外次数</h2><button class="close" type="button" aria-label="关闭">×</button></div><p id="address"></p><label for="applicant">申请人</label><input id="applicant" required maxlength="30"><label for="count">申请次数</label><input id="count" type="number" min="1" max="100" required value="1"><label for="reason">用途</label><textarea id="reason" required maxlength="250" placeholder="例如，下午补拍两条工地案例"></textarea><div class="row end"><span class="msg" id="askMsg"></span><button class="primary">提交申请</button></div></form></dialog><dialog id="setup">')
+cut(" const enabled=cfg.active"," $('share').hidden",String.raw1||" const enabled=cfg.active&&cfg.left>0\n $('status').className='pill'+(enabled?'':' off')\n $('status').textContent=(cfg.active?(enabled?'已启用':'今日额度已占满'):(cfg.configured?'已暂停':'未配置密钥'))+' · '+cfg.model\n quotaUI()")
+cut("$('settings').onclick=", "$('setup').onclose=", "$('settings').onclick=()=>{$('enabled').checked=cfg.active;$('modelMsg').textContent='';$('secret').placeholder=cfg.configured?'已保存，留空保留原密钥':'填写 OpenAI API Key';$('clear').hidden=!cfg.configured;$('setup').showModal()}")
+s=s.replace("provider:$('provider').value,limit:Number($('limit').value)","provider:'openai'").replace("selectedProvider==='qwen'?'阿里云百炼（北京）':'OpenAI'","'OpenAI'").replaceAll('cfg.used>=cfg.limit','!cfg.left').replace('今日次数已用完。','今日次数已用完，可回首页申请加次。').replace(" if(!selected.length", " if(selected.length>cfg.left){$('progress').textContent='剩余 '+cfg.left+' 次，请减少类型或回首页申请加次。';return}\n if(!selected.length")
+s=s.replace('function render(items){',fs.readFileSync('quota-ui.txt','utf8')+'\nfunction render(items){')
+fs.writeFileSync('studio.html',s)
+new Function(s.split('<script>')[1].split('</script>')[0])

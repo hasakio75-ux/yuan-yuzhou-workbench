@@ -1,0 +1,10 @@
+</style><header><nav><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="20" rx="3"/><path d="M8 13l4 4 7-8"/></svg>点石 · 审核工作台</div><button id="settings" hidden>⚙ 模型设置</button><a href="index.html">样片库 ↗</a></nav></header>
+<main><section id="lan" class="box" hidden style="margin-top:22px;border-left:4px solid #188269"><div class="row"><strong>局域网 · 组员专用入口</strong><button id="share" class="primary">复制团队链接</button></div><div class="hint" id="team"></div></section>
+<section class="intro"><small>REVIEW STUDIO / DOUYIN</small><h1>上传成片，定位需要修改的镜头。</h1><p>自动识别视频主题和拍法，匹配团队 SOP，按时间轴查看问题和修改建议。</p><span class="pill" id="badge">正在连接</span></section>
+<div class="cards"><div class="box"><span class="hint">提交审核</span><b id="total">0</b></div><div class="box"><span class="hint">审核完成</span><b id="done">0</b></div><div class="box"><span class="hint">审核模型</span><b class="ip">GPT-6.3 Astra · 中</b></div></div>
+<section class="box library"><div class="row"><h2>审核库</h2><button class="primary" id="add">＋ 新建审核</button></div><p class="hint">本浏览器最近 24 小时的提交 · 点击记录查看审核进度</p><div id="history"></div></section>
+<section id="report" class="box" hidden><div class="row"><h2 id="status">审片结果</h2><b id="state"></b></div><p id="desc"></p><div class="report"><div><video id="player" controls playsinline preload="metadata" hidden></video><div id="videoError"></div></div><div id="out"></div></div></section>
+<dialog id="upload"><div class="row"><h2>新建审核</h2><button id="cancel">×</button></div><p>无需手选类型。通过基础检测后，系统自动匹配脚本工作台的分类和拍法。</p>
+<input id="pick" type="file" accept=".mp4,.mov,.m4v"><div class="hint">MP4 / MOV / M4V · 最长 20 分钟 · 最大 2 GB<br>短边低于 1000 像素直接淘汰，不调用 AI。</div>
+<p class="tip">请仅上传获授权的视频。初检通过后，音轨、抽帧和检测摘要会发送至 OpenAI API。主机保留 24 小时。未配置密钥时，视频等待审核。</p>
+<progress id="progress" hidden></progress><div id="err" class="msg"></div><button class="primary" id="submit" disabled>上传并自动审核</button></dialog>

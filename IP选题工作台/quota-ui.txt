@@ -1,0 +1,22 @@
+let lastRequests=''
+function quotaUI(){
+ const mine=cfg.requests.find(r=>r.addr===cfg.addr)
+ $('balance').textContent='本机 '+cfg.addr+'　今日剩余 '+cfg.left+' / '+cfg.limit+' 次 · 已用 '+cfg.used+' · 预留 '+cfg.reserved
+ $('ask').disabled=mine?.status==='pending'
+ $('ask').textContent=$('ask').disabled?'等待审批':'申请加次'
+ $('feedback').textContent=mine?({pending:'已向负责人申请 '+mine.count+' 次',approved:'已批准增加 '+mine.grant+' 次，当天有效',denied:'申请未通过'})[mine.status]:'每个 IP 地址每天 3 次，按北京时间零点重置。每种视频类型占用一次。'
+ if(!owner||lastRequests===JSON.stringify(cfg.requests))return
+ lastRequests=JSON.stringify(cfg.requests)
+ const box=$('approvals');box.replaceChildren();box.hidden=!cfg.requests.length
+ node(box,'h2','今日加次审批 · '+cfg.requests.filter(x=>x.status==='pending').length+' 条待处理')
+ for(const r of cfg.requests){
+ const a=node(box,'article');node(a,'strong',r.person+'　'+r.addr+'　申请 '+r.count+' 次')
+ node(a,'div',r.time+'　'+r.reason,'hint')
+ if(r.status!=='pending'){node(a,'span',r.grant?'已批准 '+r.grant+' 次':'未通过','pill');continue}
+ const row=node(a,'div','','row end'),num=node(row,'input');num.type='number';num.value=num.max=r.count;num.min=1;num.style.width='90px';num.setAttribute('aria-label','批准次数')
+ const act=async grant=>{try{if(grant!==0&&(!num.checkValidity()||!grant))throw Error('请填写 1 至 '+r.count+' 次');await api('decide',{id:r.id,grant});await refresh()}catch(e){alert(e.message)}}
+ node(row,'button','拒绝').onclick=()=>act(0)
+ node(row,'button','批准加次','primary').onclick=()=>{if(num.valueAsNumber>=1)act(num.valueAsNumber);else num.reportValidity()}
+ }}
+$('ask').onclick=()=>{$('address').textContent=cfg.addr+' · 审批通过后立即生效，当天有效。';$('applicant').value=$('person').value;$('askMsg').textContent='';$('extra').showModal()}
+$('extraForm').onsubmit=async e=>{e.preventDefault();try{await api('ask',{person:$('applicant').value,count:$('count').valueAsNumber,reason:$('reason').value});$('extra').close();e.target.reset();await refresh()}catch(e){$('askMsg').textContent=e.message}}

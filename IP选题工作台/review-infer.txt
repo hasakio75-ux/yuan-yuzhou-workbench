@@ -1,0 +1,12 @@
+async function infer(instructions,parts){
+ const r=await call("responses",JSON.stringify({model,store:false,reasoning:{effort:'medium'},instructions,input:[{role:'user',content:parts}],text:{format:{type:'json_object'}}}))
+ const out=r.output.flatMap(x=>x.content||[]).find(x=>x.type==='output_text')
+ if(!out)throw Error('AI 返回为空')
+ return JSON.parse(out.text)
+}
+const picked=frames.filter((x,i)=>Math.floor(i/2)%Math.ceil(j.tech.samples.length/12)===0)
+const aType=await classify(infer,picked,transcript)
+const {sop,...details}=aType
+Object.assign(j,details,{examples:sop.examples,model,effort:'medium'})
+onType()
+const k=j.kind,content=[{type:'input_text',text:JSON.stringify({category:j.scene,sop,dimensions:rules[k],weights:weights(k),technical:j.tech,transcript})},...frames]
